@@ -54,10 +54,10 @@ fractions = np.linspace(0.1, 1.0, 10)
 
 models = {
     "Logistic Regression": LogisticRegression(max_iter=500),
-    #"Decision Tree": DecisionTreeClassifier(random_state=42),
-    #"Random Forest": RandomForestClassifier(n_estimators=150, random_state=42),
-    #"Gradient Boosting": GradientBoostingClassifier(),
-    #"MLP": MLPClassifier(hidden_layer_sizes=(64,), max_iter=300)
+    "Decision Tree": DecisionTreeClassifier(random_state=42),
+    "Random Forest": RandomForestClassifier(n_estimators=150, random_state=42),
+    "Gradient Boosting": GradientBoostingClassifier(),
+    "MLP": MLPClassifier(hidden_layer_sizes=(64,), max_iter=300)
 }
 
 results = {name: {"accuracy": [], "precision": [], "recall": [], "f1": []}
