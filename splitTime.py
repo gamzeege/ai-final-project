@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 import matplotlib.pyplot as plt
 
 #path to file
-path= '/Users/kursadk/PycharmProjects/AI_Project/dataset'
+path= './dataset'
 #lists the files in directory (optional)
 print("📁 Files in dataset directory:")
 for file in os.listdir(path):
@@ -55,7 +55,7 @@ fractions = np.linspace(0.1, 1.0, 10)
 models = {
     "Logistic Regression": LogisticRegression(max_iter=500),
     #"Decision Tree": DecisionTreeClassifier(random_state=42),
-    #"Random Forest": RandomForestClassifier(n_estimators=150, random_state=42)
+    #"Random Forest": RandomForestClassifier(n_estimators=150, random_state=42),
     #"Gradient Boosting": GradientBoostingClassifier(),
     #"MLP": MLPClassifier(hidden_layer_sizes=(64,), max_iter=300)
 }
@@ -84,7 +84,7 @@ for frac in fractions:
     X_val_scaled = scaler.transform(X_val)
     X_test_scaled = scaler.transform(X_test)
 
-    print(f"\n➡️ Veri oranı: %{int(frac*100)}  (kayıt: {n})")
+    print(f"\n➡️ Data fraction: %{int(frac*100)}  (number of records: {n})")
 
     for name, model in models.items():
         model.fit(X_train_scaled, y_train)
@@ -102,14 +102,14 @@ for frac in fractions:
 
         print(f"   ✅ {name:18} acc={acc:.3f} f1={f1:.3f}")
 
-#graphs
+#graphs/
 def plot_metric(metric):
     plt.figure(figsize=(8,5))
     for name in models.keys():
         plt.plot(fractions, results[name][metric], marker="o", label=name)
-    plt.xlabel("Kullanılan veri oranı")
+    plt.xlabel("Fraction of Dataset")
     plt.ylabel(metric.capitalize())
-    plt.title(f"Performans (artan veri) — {metric}")
+    plt.title(f"Performans (growing window) — {metric}")
     plt.grid(True)
     plt.legend()
     plt.show()
